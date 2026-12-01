@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ясный Взгляд — гимнастика для глаз</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --text: #1f2926;
+      --muted: #5b6863;
+      --accent: #3b7a6b;
+      --accent-hover: #2f6357;
+      --accent-soft: rgba(59, 122, 107, 0.14);
+      --border: rgba(31, 41, 38, 0.12);
+      --target: #d96b43;
+      --target-glow: rgba(217, 107, 67, 0.25);
+      --shadow: 0 12px 32px rgba(24, 34, 30, 0.08);
+    }
+
+    body.dark {
+      --bg: #131918;
+      --surface: #1b2422;
+      --surface-alt: #24302d;
+      --text: #e8efed;
+      --muted: #98aba6;
+      --accent: #58a693;
+      --accent-hover: #6ab8a5;
+      --accent-soft: rgba(88, 166, 147, 0.16);
+      --border: rgba(232, 239, 237, 0.12);
+      --target: #ef835a;
+      --target-glow: rgba(239, 131, 90, 0.25);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .mode-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .mode-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .mode-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mode-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 16px;
+      width: fit-content;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      padding: 10px 16px;
+    }
+
+    .secondary-btn:hover {
+      opacity: 0.9;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .exercises-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .ex-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .ex-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Workout view */
+    .workout-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s linear;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ex-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .ex-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ex-hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 16px;
+      border-radius: 14px;
+    }
+
+    .workout-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Summary */
+    .tip-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 20px 0 24px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Ясный Взгляд</span>
+    </div>
+    <div class="top-controls">
+      <button class="icon-btn" id="soundBtn" type="button">Звук: вкл</button>
+      <button class="icon-btn" id="themeBtn" type="button">Тёмная тема</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="card" id="homeView">
+      <h1>Гимнастика и разгрузка для глаз</h1>
+      <p class="subtitle">
+        Следите за маркером только глазами, не поворачивая голову. Плавный темп и звуковые сигналы помогут снять напряжение после работы за экраном.
+      </p>
+
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div>
+            <span class="mode-badge">~1.5 мин · 4 упражнения</span>
+            <div class="mode-title">Быстрая разминка</div>
+            <p class="mode-desc">Короткий комплекс для частых перерывов между задачами за компьютером.</p>
+          </div>
+          <button class="primary-btn" type="button" onclick="startSession('quick')">Запустить</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-badge">~4 мин · 8 упражнений</span>
+            <div class="mode-title">Комплексная тренировка</div>
+            <p class="mode-desc">Полный цикл на глазодвигательные мышцы, аккомодацию и расслабление.</p>
+          </div>
+          <button class="primary-btn" type="button" onclick="startSession('full')">Запустить</button>
+        </div>
+      </div>
+
+      <div class="section-title">Или выберите одно упражнение (30 сек)</div>
+      <div class="exercises-list" id="singleList"></div>
+    </section>
+
+    <!-- Экран тренировки -->
+    <section class="card hidden" id="workoutView">
+      <div class="workout-top">
+        <span id="stepCounter" style="color: var(--muted); font-weight: 600;">Упражнение 1 из 4</span>
+        <button class="icon-btn" type="button" onclick="stopSession()">Завершить</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="stage" width="900" height="506"></canvas>
+      </div>
+
+      <div class="ex-info">
+        <div>
+          <div class="ex-name" id="exTitle">Название</div>
+          <div class="ex-hint" id="exHint">Подсказка</div>
+        </div>
+        <div class="timer-box" id="timerDisplay">00:30</div>
+      </div>
+
+      <div class="workout-actions">
+        <button class="primary-btn" id="pauseBtn" type="button" onclick="togglePause()">Пауза</button>
+        <button class="secondary-btn" type="button" onclick="nextExercise()">Следующее →</button>
+      </div>
+    </section>
+
+    <!-- Экран завершения -->
+    <section class="card hidden" id="doneView">
+      <h1>Отличная пауза для глаз</h1>
+      <p class="subtitle" id="doneSummary">Вы завершили разминку.</p>
+      <div class="tip-box" id="eyeTip"></div>
+      <button class="primary-btn" type="button" onclick="goHome()">На главный экран</button>
+    </section>
+  </main>
+
+  <script>
+    const EXERCISES = [
+      {
+        id: 'circle',
+        name: 'Движение по кругу',
+        hint: 'Плавно ведите взглядом по кругу. На половине времени направление сменится.',
+        duration: 24,
+        type: 'circle'
+      },
+      {
+        id: 'infinity',
+        name: 'Горизонтальная восьмёрка',
+        hint: 'Рисуйте глазами лежачую восьмёрку от центра в стороны и вверх-вниз.',
+        duration: 24,
+        type: 'infinity'
+      },
+      {
+        id: 'pendulum',
+        name: 'Маятник влево-вправо',
+        hint: 'Следите за точкой от левого края к правому без рывков.',
+        duration: 20,
+        type: 'pendulum'
+      },
+      {
+        id: 'diagonals',
+        name: 'Диагонали',
+        hint: 'Переводите взгляд из верхнего угла в противоположный нижний.',
+        duration: 20,
+        type: 'diagonals'
+      },
+      {
+        id: 'focus',
+        name: 'Близко — Далеко',
+        hint: 'Когда круг сжимается — фокусируйтесь на точке, когда расширяется — расслабляйте взгляд.',
+        duration: 24,
+        type: 'focus'
+      },
+      {
+        id: 'vertical_eight',
+        name: 'Вертикальная восьмёрка',
+        hint: 'Плавно ведите взгляд вверх и вниз по траектории восьмёрки.',
+        duration: 20,
+        type: 'vertical_eight'
+      },
+      {
+        id: 'blink',
+        name: 'Частое моргание',
+        hint: 'Моргайте легко и без напряжения, чтобы увлажнить роговицу.',
+        duration: 20,
+        type: 'blink'
+      },
+      {
+        id: 'palming',
+        name: 'Расслабление и дыхание',
+        hint: 'Закройте глаза или отведите взгляд от экрана, дышите ровно по ритму волны.',
+        duration: 30,
+        type: 'palming'
+      }
+    ];
+
+    const TIPS = [
+      'Правило 20-20-20: каждые 20 минут смотрите на объект в 6 метрах (20 футах) минимум 20 секунд.',
+      'При работе за монитором мы моргаем в 2–3 раза реже обычного — делайте осознанные паузы для моргания.',
+      'Верхний край монитора должен быть на уровне глаз или чуть ниже, чтобы веки оставались слегка прикрытыми.',
+      'Свет от окна или лампы не должен создавать бликов прямо на экране.'
+    ];
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    let queue = [];
+    let currentIndex = 0;
+    let elapsed = 0;
+    let paused = false;
+    let lastTimestamp = null;
+    let rafId = null;
+    let halfWayBeeped = false;
+
+    const homeView = document.getElementById('homeView');
+    const workoutView = document.getElementById('workoutView');
+    const doneView = document.getElementById('doneView');
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    function playTone(freq = 520, duration = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', (e) => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      e.currentTarget.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+    });
+
+    const singleList = document.getElementById('singleList');
+    EXERCISES.forEach((ex) => {
+      const btn = document.createElement('button');
+      btn.className = 'ex-chip';
+      btn.type = 'button';
+      btn.textContent = ex.name;
+      btn.onclick = () => startSession('single', ex.id);
+      singleList.appendChild(btn);
+    });
+
+    function showView(view) {
+      homeView.classList.add('hidden');
+      workoutView.classList.add('hidden');
+      doneView.classList.add('hidden');
+      view.classList.remove('hidden');
+    }
+
+    function startSession(mode, singleId = null) {
+      if (mode === 'quick') {
+        queue = ['circle', 'infinity', 'focus', 'palming'].map((id) => EXERCISES.find((x) => x.id === id));
+      } else if (mode === 'full') {
+        queue = [...EXERCISES];
+      } else {
+        const one = EXERCISES.find((x) => x.id === singleId);
+        queue = [{ ...one, duration: 30 }];
+      }
+
+      currentIndex = 0;
+      elapsed = 0;
+      paused = false;
+      halfWayBeeped = false;
+      document.getElementById('pauseBtn').textContent = 'Пауза';
+      showView(workoutView);
+      updateExerciseMeta();
+      playTone(587.33, 0.16);
+
+      lastTimestamp = performance.now();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function updateExerciseMeta() {
+      const ex = queue[currentIndex];
+      document.getElementById('stepCounter').textContent = `Упражнение ${currentIndex + 1} из ${queue.length}`;
+      document.getElementById('exTitle').textContent = ex.name;
+      document.getElementById('exHint').textContent = ex.hint;
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById('pauseBtn').textContent = paused ? 'Продолжить' : 'Пауза';
+      if (!paused) lastTimestamp = performance.now();
+    }
+
+    function nextExercise() {
+      elapsed = 0;
+      halfWayBeeped = false;
+      currentIndex++;
+      if (currentIndex >= queue.length) {
+        finishSession();
+      } else {
+        updateExerciseMeta();
+        playTone(587.33, 0.16);
+      }
+    }
+
+    function stopSession() {
+      cancelAnimationFrame(rafId);
+      goHome();
+    }
+
+    function finishSession() {
+      cancelAnimationFrame(rafId);
+      playTone(784, 0.22);
+      document.getElementById('doneSummary').textContent =
+        `Выполнено упражнений: ${queue.length}. Дайте глазам ещё несколько секунд спокойного взгляда вдаль.`;
+      document.getElementById('eyeTip').textContent =
+        TIPS[Math.floor(Math.random() * TIPS.length)];
+      showView(doneView);
+    }
+
+    function goHome() {
+      showView(homeView);
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.1, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      if (!paused && queue[currentIndex]) {
+        const ex = queue[currentIndex];
+        elapsed += dt;
+
+        if (!halfWayBeeped && elapsed >= ex.duration / 2) {
+          halfWayBeeped = true;
+          playTone(440, 0.12);
+        }
+
+        if (elapsed >= ex.duration) {
+          nextExercise();
+        } else {
+          const remaining = Math.ceil(ex.duration - elapsed);
+          const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+          const secs = String(remaining % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+          document.getElementById('progressFill').style.width = `${(elapsed / ex.duration) * 100}%`;
+          drawFrame(ex, elapsed, now / 1000);
+        }
+      }
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function drawMarker(x, y, radius = 18) {
+      const styles = getComputedStyle(document.body);
+      const targetColor = styles.getPropertyValue('--target').trim();
+      const glowColor = styles.getPropertyValue('--target-glow').trim();
+
+      ctx.beginPath();
+      ctx.arc(x, y, radius + 12, 0, Math.PI * 2);
+      ctx.fillStyle = glowColor;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = targetColor;
+      ctx.fill();
+    }
+
+    function drawFrame(ex, t, globalT) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const styles = getComputedStyle(document.body);
+      const muted = styles.getPropertyValue('--muted').trim();
+      const accent = styles.getPropertyValue('--accent').trim();
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Лёгкая направляющая сетка / траектория
+      ctx.save();
+      ctx.strokeStyle = muted;
+      ctx.globalAlpha = 0.18;
+      ctx.setLineDash([6, 8]);
+
+      if (ex.type === 'circle') {
+        const rx = w * 0.32;
+        const ry = h * 0.32;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const dir = t < ex.duration / 2 ? 1 : -1;
+        const angle = dir * t * 1.4;
+        drawMarker(cx + Math.cos(angle) * rx, cy + Math.sin(angle) * ry);
+      } else if (ex.type === 'infinity') {
+        const ax = w * 0.34;
+        const ay = h * 0.24;
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+          const px = cx + ax * Math.sin(a);
+          const py = cy + ay * Math.sin(a) * Math.cos(a);
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const p = t * 1.1;
+        drawMarker(cx + ax * Math.sin(p), cy + ay * Math.sin(p) * Math.cos(p));
+      } else if (ex.type === 'pendulum') {
+        const span = w * 0.36;
+        ctx.beginPath();
+        ctx.moveTo(cx - span, cy);
+        ctx.lineTo(cx + span, cy);
+        ctx.stroke();
+
+        const x = cx + Math.sin(t * 1.8) * span;
+        drawMarker(x, cy);
+      } else if (ex.type === 'diagonals') {
+        const dx = w * 0.32;
+        const dy = h * 0.32;
+        ctx.beginPath();
+        ctx.moveTo(cx - dx, cy - dy);
+        ctx.lineTo(cx + dx, cy + dy);
+        ctx.moveTo(cx + dx, cy - dy);
+        ctx.lineTo(cx - dx, cy + dy);
+        ctx.stroke();
+
+        const diagIdx = Math.floor(t / 5) % 2;
+        const s = Math.sin(t * 2.0);
+        const mx = diagIdx === 0 ? cx + s * dx : cx - s * dx;
+        const my = cy + s * dy;
+        drawMarker(mx, my);
+      } else if (ex.type === 'focus') {
+        const wave = (Math.sin(t * 1.3) + 1) / 2;
+        const r = 24 + wave * 120;
+        ctx.setLineDash([]);
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        drawMarker(cx, cy, 12);
+      } else if (ex.type === 'vertical_eight') {
+        const ax = w * 0.18;
+        const ay = h * 0.34;
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+          const px = cx + ax * Math.sin(a) * Math.cos(a);
+          const py = cy + ay * Math.sin(a);
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const p = t * 1.1;
+        drawMarker(cx + ax * Math.sin(p) * Math.cos(p), cy + ay * Math.sin(p));
+      } else if (ex.type === 'blink') {
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        const blinkPulse = Math.abs(Math.sin(globalT * 2.6));
+        const eyeOpen = Math.max(4, blinkPulse * 54);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 95, eyeOpen, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        drawMarker(cx, cy, 14);
+      } else {
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        const breath = (Math.sin(t * 0.8) + 1) / 2;
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.14 + breath * 0.16;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 65 + breath * 85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  </script>
+</body>
+</html>
